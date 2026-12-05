@@ -1,4 +1,4 @@
-# rust-hexagonal-template
+# vexlock-server
 
 A Rust workspace template implementing hexagonal architecture (ports and
 adapters), on Rust edition 2024. The domain stays pure, adapters implement
@@ -13,7 +13,7 @@ ports, and only the binaries wire everything together.
 | `crates/infrastructure/incoming/http-axum` | Incoming adapter: HTTP API via axum. |
 | `crates/infrastructure/outgoing/seaorm-postgres` | Outgoing adapter: Postgres persistence via SeaORM. |
 | `crates/shared/migrations` | Database migrations (SeaORM). |
-| `bins/example` | The composition root: the only binary, and the single place where layers are wired together. |
+| `bins/vexlock-server` | The composition root: the only binary, and the single place where layers are wired together. |
 
 Dependencies are declared once in the root `Cargo.toml`
 `[workspace.dependencies]` and inherited by member crates. Features are
@@ -38,16 +38,16 @@ This renames the template to your project name everywhere it appears.
 Then run `just ci` to verify and commit the rename.
 
 ```bash
-git clone https://github.com/auricvex/rust-hexagonal-template.git
-cd rust-hexagonal-template
+git clone https://github.com/auricvex/vexlock-server.git
+cd vexlock-server
 
 just setup        # toolchains, clippy, sea-orm-cli
 just ci           # full verification gate: fmt-check, clippy, test, doc
 just build        # build the whole workspace
-cargo run -p example   # runs the stub composition root (wire your adapters there)
+cargo run -p vexlock-server   # runs the stub composition root (wire your adapters there)
 ```
 
-The example binary is a stub: construct the outgoing adapters, inject them
+The vexlock-server binary is a stub: construct the outgoing adapters, inject them
 into the application layer, and serve traffic through the incoming adapter.
 
 ## Development
@@ -61,7 +61,7 @@ into the application layer, and serve traffic through the incoming adapter.
 - Files stay at or under 350 code lines. No `unwrap()`, `expect()`,
   `panic!`, or `println!` in production code. Public items must be
   documented. See `AGENTS.md` for the binding rules.
-- Docker: `docker/example/Dockerfile`, build context is always the repo
+- Docker: `docker/vexlock-server/Dockerfile`, build context is always the repo
   root. `just build` builds the workspace; the Build workflow also builds
   the image, and the Release workflow pushes it to GHCR.
 

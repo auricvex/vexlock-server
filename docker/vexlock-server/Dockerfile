@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1
 
-# Container image for the `example` binary (bins/example).
+# Container image for the `vexlock-server` binary (bins/vexlock-server).
 #
 # Two targets:
 #   - dev:     toolchain + cargo-watch, used by dev.compose.yml. No source is
@@ -11,7 +11,7 @@
 #
 # Template convention: one folder per binary under docker/, named after the
 # binary in bins/. To add another binary, copy this folder to docker/<name>/
-# and replace `example` everywhere (package name, binary path, compose
+# and replace the binary name everywhere (package name, binary path, compose
 # service/credentials).
 
 # MSRV is 1.100 (clippy.toml). The build image is pinned to match; it also
@@ -29,7 +29,7 @@ WORKDIR /app
 # Conventional port of the incoming adapter (http-axum); keep in sync with
 # the port mapping in dev.compose.yml.
 EXPOSE 8080
-CMD ["cargo", "watch", "-x", "run -p example"]
+CMD ["cargo", "watch", "-x", "run -p vexlock-server"]
 
 # ── release ──────────────────────────────────────────────────────────────────
 
@@ -48,7 +48,7 @@ COPY --from=planner /app/recipe.json .
 RUN cargo chef cook --release --recipe-path recipe.json
 COPY . .
 # --locked keeps the build reproducible against the committed Cargo.lock.
-RUN cargo build --release --locked --package example
+RUN cargo build --release --locked --package vexlock-server
 
 # Minimal runtime: glibc matches the rust build image (bookworm); TLS root
 # certificates for outgoing HTTPS via rustls-native-certs.
@@ -57,7 +57,7 @@ RUN apt-get update \
     && apt-get install -y --no-install-recommends ca-certificates \
     && rm -rf /var/lib/apt/lists/* \
     && useradd --system --create-home app
-COPY --from=builder /app/target/release/example /usr/local/bin/example
+COPY --from=builder /app/target/release/vexlock-server /usr/local/bin/vexlock-server
 USER app
 EXPOSE 8080
-ENTRYPOINT ["/usr/local/bin/example"]
+ENTRYPOINT ["/usr/local/bin/vexlock-server"]

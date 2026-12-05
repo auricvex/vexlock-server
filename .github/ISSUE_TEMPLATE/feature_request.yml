@@ -35,7 +35,7 @@ body:
         - http-axum
         - seaorm-postgres
         - migrations
-        - bins/example
+        - bins/vexlock-server
         - CI / tooling
     validations:
       required: true

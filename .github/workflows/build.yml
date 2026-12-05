@@ -38,7 +38,7 @@ jobs:
       - uses: docker/build-push-action@v7
         with:
           context: .
-          file: docker/example/Dockerfile
+          file: docker/vexlock-server/Dockerfile
           target: release
           push: false
-          tags: example:ci
+          tags: vexlock-server:ci

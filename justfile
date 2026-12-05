@@ -1,4 +1,4 @@
-# Justfile for rust-hexagonal-template — the single entry point for building, checking,
+# Justfile for vexlock-server — the single entry point for building, checking,
 # linting, testing, formatting, and documenting. See https://github.com/casey/just.
 #
 # Policy notes (see Cargo.toml `[workspace.lints]`, rustfmt.toml, clippy.toml):

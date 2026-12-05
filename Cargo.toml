@@ -1,6 +1,6 @@
 [workspace]
 resolver = "3"
-members = ["bins/example", "crates/application", "crates/domain", "crates/infrastructure/incoming/http-axum", "crates/infrastructure/outgoing/seaorm-postgres", "crates/shared/migrations"]
+members = ["bins/vexlock-server", "crates/application", "crates/domain", "crates/infrastructure/incoming/http-axum", "crates/infrastructure/outgoing/seaorm-postgres", "crates/shared/migrations"]
 
 [workspace.package]
 version = "0.1.0"

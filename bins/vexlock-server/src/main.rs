@@ -1,4 +1,4 @@
-//! Example composition root — the template's only binary, and the single
+//! `VexLock` server composition root — the server's only binary, and the single
 //! place where the hexagonal layers are wired together and started.
 
 fn main() {

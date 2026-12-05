@@ -1,15 +1,15 @@
-# Development stack for the `example` binary: PostgreSQL (the outgoing
+# Development stack for the `vexlock-server` binary: PostgreSQL (the outgoing
 # seaorm-postgres adapter's dev database) plus the app with rebuild-on-save.
 #
-# Start everything:      docker compose -f docker/example/dev.compose.yml up --build
+# Start everything:      docker compose -f docker/vexlock-server/dev.compose.yml up --build
 # Database only (app on host):
-#                        docker compose -f docker/example/dev.compose.yml up -d postgres
+#                        docker compose -f docker/vexlock-server/dev.compose.yml up -d postgres
 # then run the binary on the host with
-#   DATABASE_URL=postgres://example:example@localhost:5432/example
+#   DATABASE_URL=postgres://vexlock-server:vexlock-server@localhost:5432/vexlock-server
 # Tear down (also drops the DB volume):
-#                        docker compose -f docker/example/dev.compose.yml down -v
+#                        docker compose -f docker/vexlock-server/dev.compose.yml down -v
 
-name: example
+name: vexlock-server
 
 services:
   postgres:
@@ -17,9 +17,9 @@ services:
     restart: unless-stopped
     environment:
       # Dev-only credentials; replace when copying this folder for a new binary.
-      POSTGRES_USER: example
-      POSTGRES_PASSWORD: example
-      POSTGRES_DB: example
+      POSTGRES_USER: vexlock-server
+      POSTGRES_PASSWORD: vexlock-server
+      POSTGRES_DB: vexlock-server
     ports:
       - "5432:5432"
     volumes:
@@ -27,7 +27,7 @@ services:
       # /var/lib/postgresql, so the volume mounts there — not at .../data.
       - postgres-data:/var/lib/postgresql
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U example -d example"]
+      test: ["CMD-SHELL", "pg_isready -U vexlock-server -d vexlock-server"]
       interval: 5s
       timeout: 3s
       retries: 10
@@ -35,7 +35,7 @@ services:
   app:
     build:
       context: ../..
-      dockerfile: docker/example/Dockerfile
+      dockerfile: docker/vexlock-server/Dockerfile
       target: dev
     restart: unless-stopped
     # Reap child processes (cargo-watch spawns cargo run, which spawns the
@@ -44,7 +44,7 @@ services:
     environment:
       RUST_LOG: debug
       # Host is the postgres service name; same credentials as above.
-      DATABASE_URL: postgres://example:example@postgres:5432/example
+      DATABASE_URL: postgres://vexlock-server:vexlock-server@postgres:5432/vexlock-server
     ports:
       # Keep in sync with the incoming adapter's bind port and EXPOSE in the
       # Dockerfile.

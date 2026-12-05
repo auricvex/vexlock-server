@@ -284,7 +284,7 @@ it is how role boundaries stay visible in review, diffs, and grep.
 | Adapter implementation of a port              | `<Tech><Concept>`                   | `SeaOrmUserRepository`                      |
 | Persistence row (SeaORM, adapter-internal)    | framework's `Model` / `ActiveModel`; alias `<Concept>Row` if a local alias helps | `user::Model` → `UserRow` |
 | Migration (`shared/migrations`)               | `m<YYYYMMDD>_<HHMMSS>_<snake_description>` | `m20260822_120000_add_orders_table`  |
-| Binary / package                              | lowercase, no suffix                | `example`, `http-axum`                      |
+| Binary / package                              | lowercase, no suffix                | `vexlock-server`, `http-axum`                      |
 
 Rules:
 
@@ -347,7 +347,7 @@ Rules:
 ## 9. Containers: `docker/` mirrors `bins/`
 
 Container assets live under `docker/` with a **folder-per-binary mapping** to
-`bins/`: `bins/example` → `docker/example/`. The mapping is *may*, not *must*
+`bins/`: `bins/vexlock-server` → `docker/vexlock-server/`. The mapping is *may*, not *must*
 — a binary gets a folder only if it actually needs images. Both directions of
 the invariant hold:
 

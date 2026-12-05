@@ -53,7 +53,7 @@ jobs:
       - name: Run tests
         run: cargo test --workspace --all-features --locked
       - name: Build release binary
-        run: cargo build --release --locked -p example
+        run: cargo build --release --locked -p vexlock-server
       - name: Set up Docker Buildx
         if: ${{ github.event_name != 'workflow_dispatch' || inputs.dry_run == false }}
         uses: docker/setup-buildx-action@v4
@@ -69,7 +69,7 @@ jobs:
         uses: docker/build-push-action@v7
         with:
           context: .
-          file: docker/example/Dockerfile
+          file: docker/vexlock-server/Dockerfile
           target: release
           push: true
           tags: |
@@ -82,4 +82,4 @@ jobs:
           tag_name: ${{ steps.release-version.outputs.tag }}
           name: ${{ steps.release-version.outputs.tag }}
           generate_release_notes: true
-          files: target/release/example
+          files: target/release/vexlock-server
